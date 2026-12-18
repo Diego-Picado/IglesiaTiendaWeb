@@ -6,6 +6,13 @@
     <title>Tienda</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#ffffff">
   </head>
   <body>
     <div id="unity-container" class="unity-desktop">
@@ -52,12 +59,12 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/docs.loader.js";
+      var loaderUrl = buildUrl + "/WebGL.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/docs.data",
-        frameworkUrl: buildUrl + "/docs.framework.js",
-        codeUrl: buildUrl + "/docs.wasm",
+        dataUrl: buildUrl + "/WebGL.data",
+        frameworkUrl: buildUrl + "/WebGL.framework.js",
+        codeUrl: buildUrl + "/WebGL.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
         productName: "Tienda",
@@ -129,5 +136,14 @@
       document.body.appendChild(script);
 
     </script>
+
+    <script>
+      document.addEventListener("focusin", function(e) {
+        if (e.target && e.target.tagName === "INPUT" && e.target.placeholder === ".") {
+          e.target.type = "number"; // 🔹 fuerza teclado numérico
+        }
+      });
+    </script>
+
   </body>
 </html>
